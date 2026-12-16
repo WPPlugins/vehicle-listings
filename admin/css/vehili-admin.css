@@ -1,0 +1,835 @@
+/**
+ * All of the CSS for your admin-specific functionality should be
+ * included in this file.
+ */
+
+/* ------------------------------------------------------------------ */
+/* AutoWP : pages « Version pro » et « Paramètres » (édition lite).    */
+/* Reprend les codes d'ImmoWP / MLSNative : hero, onglets, cartes,      */
+/* pastilles, grille de champs et barre d'enregistrement.              */
+/* ------------------------------------------------------------------ */
+
+.vehili-pro-page,
+.vehili-settings-page {
+  --awp-a-ink: #0f172a;
+  --awp-a-muted: #64748b;
+  --awp-a-line: #e2e8f0;
+  --awp-a-bg: #f4f6fb;
+  --awp-a-surface: #ffffff;
+  --awp-a-accent: #003e70;
+  --awp-a-accent-2: #0e7490;
+  --awp-a-radius: 14px;
+  max-width: 1180px;
+  margin: 16px 20px 40px 0;
+  color: var(--awp-a-ink);
+  font-size: 14px;
+}
+
+
+.vehili-pro-page *,
+.vehili-settings-page * {
+  box-sizing: border-box;
+}
+
+.vehili-pro-page h1,
+.vehili-pro-page h2,
+.vehili-settings-page h1,
+.vehili-settings-page h2 {
+  color: var(--awp-a-ink);
+}
+
+/* Hero */
+.vehili-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  margin: 0 0 18px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(120deg, var(--awp-a-accent) 0%, var(--awp-a-accent-2) 100%);
+  box-shadow: 0 10px 30px -12px rgba(0, 62, 112, 0.55);
+}
+
+.vehili-hero__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vehili-logo {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.vehili-logo svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--awp-a-accent);
+}
+
+.vehili-hero__brand strong {
+  display: block;
+  color: #fff;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.vehili-hero__brand small {
+  display: block;
+  margin-top: 2px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+}
+
+.vehili-hero__status {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vehili-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.vehili-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6ee7b7;
+}
+
+.vehili-pill--info::before {
+  background: #bae6fd;
+}
+
+/* Onglets */
+.vehili-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0 0 16px;
+  padding: 6px;
+  border: 1px solid var(--awp-a-line);
+  border-radius: var(--awp-a-radius);
+  background: var(--awp-a-surface);
+}
+
+.vehili-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--awp-a-ink);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.vehili-tab .dashicons {
+  color: var(--awp-tab-color);
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.vehili-tab:hover {
+  background: color-mix(in srgb, var(--awp-tab-color) 10%, #fff);
+}
+
+.vehili-tab.is-active {
+  background: var(--awp-tab-color);
+  color: #fff;
+  box-shadow: 0 6px 16px -8px var(--awp-tab-color);
+}
+
+.vehili-tab.is-active .dashicons {
+  color: #fff;
+}
+
+.vehili-tab:focus-visible {
+  outline: 2px solid var(--awp-tab-color);
+  outline-offset: 1px;
+}
+
+/* Cartes de section */
+.vehili-settings-card {
+  margin: 0 0 16px;
+  border: 1px solid var(--awp-a-line);
+  border-radius: var(--awp-a-radius);
+  background: var(--awp-a-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.vehili-settings-card[hidden] {
+  display: none;
+}
+
+.vehili-settings-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--awp-a-line);
+}
+
+.vehili-settings-card-header > .dashicons {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--awp-tab-color) 12%, #fff);
+  color: var(--awp-tab-color);
+  font-size: 19px !important;
+}
+
+.vehili-settings-card-header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.vehili-settings-card-header p {
+  margin: 3px 0 0;
+  color: var(--awp-a-muted);
+  font-size: 12.5px;
+}
+
+.vehili-settings-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+  padding: 18px 20px;
+}
+
+.vehili-settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.vehili-settings-field.is-wide {
+  grid-column: 1 / -1;
+}
+
+.vehili-settings-label label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--awp-a-ink);
+}
+
+.vehili-settings-label p {
+  margin: 3px 0 0;
+  color: var(--awp-a-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.vehili-settings-control input[type="text"],
+.vehili-settings-control input[type="email"],
+.vehili-settings-control input[type="url"],
+.vehili-settings-control input[type="number"],
+.vehili-settings-control input[type="password"],
+.vehili-settings-control select,
+.vehili-settings-control textarea {
+  width: 100%;
+  max-width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--awp-a-ink);
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.vehili-settings-control input:focus,
+.vehili-settings-control select:focus,
+.vehili-settings-control textarea:focus {
+  border-color: var(--awp-tab-color, var(--awp-a-accent));
+  box-shadow: 0 0 0 3px rgba(0, 62, 112, 0.16);
+  outline: none;
+}
+
+.vehili-settings-control textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.vehili-settings-control .vehili-input-small {
+  max-width: 140px;
+}
+
+
+/* Interrupteur */
+.vehili-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding-top: 3px;
+}
+
+.vehili-switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vehili-switch span {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background 0.15s ease;
+}
+
+.vehili-switch span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease;
+}
+
+.vehili-switch input:checked + span {
+  background: var(--awp-tab-color, var(--awp-a-accent));
+}
+
+.vehili-switch input:checked + span::after {
+  transform: translateX(18px);
+}
+
+.vehili-switch input:focus-visible + span {
+  box-shadow: 0 0 0 3px rgba(0, 62, 112, 0.25);
+}
+
+.vehili-switch em {
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--awp-a-muted);
+}
+
+/* Couleur et médiathèque */
+.vehili-color {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vehili-color input[type="color"] {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.vehili-media {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Barre d'enregistrement */
+.vehili-savebar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--awp-a-line);
+  border-radius: var(--awp-a-radius);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 -6px 20px -14px rgba(15, 23, 42, 0.35);
+}
+
+.vehili-savebar > span {
+  margin-right: auto;
+  color: var(--awp-a-muted);
+  font-size: 12.5px;
+}
+
+.vehili-savebar > span a {
+  color: var(--awp-a-accent);
+  font-weight: 600;
+}
+
+.vehili-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--awp-a-accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vehili-link .dashicons {
+  color: #f0c14b;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+.vehili-savebar .button-primary {
+  border-color: var(--awp-a-accent);
+  background: var(--awp-a-accent);
+}
+
+.vehili-savebar .button-primary:hover {
+  background: #003154;
+  border-color: #003154;
+}
+
+/* Page Version pro */
+.vehili-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.vehili-feature {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 22px;
+  border: 1px solid var(--awp-a-line);
+  border-radius: var(--awp-a-radius);
+  background: var(--awp-a-surface);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.vehili-feature-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--awp-a-accent) 10%, #fff);
+  color: var(--awp-a-accent);
+  font-size: 22px !important;
+}
+
+.vehili-feature h2 {
+  margin: 2px 0 6px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.vehili-feature p {
+  margin: 0;
+  color: var(--awp-a-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.vehili-note {
+  margin-top: 18px;
+  padding: 16px 20px;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  background: #f0f9ff;
+  color: #075985;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.vehili-hero .vehili-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--awp-a-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease;
+}
+
+.vehili-hero .vehili-btn:hover,
+.vehili-hero .vehili-btn:focus {
+  color: var(--awp-a-accent);
+  transform: translateY(-1px);
+}
+
+
+@media screen and (max-width: 960px) {
+  .vehili-settings-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vehili-features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vehili-savebar {
+    flex-wrap: wrap;
+  }
+
+  .vehili-savebar > span {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 782px) {
+  .vehili-hero {
+    padding: 18px 20px;
+  }
+
+  .vehili-hero__brand strong {
+    font-size: 19px;
+  }
+
+  .vehili-tabs {
+    gap: 4px;
+  }
+
+  .vehili-tab {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .vehili-settings-fields {
+    padding: 16px;
+  }
+}
+
+.vehili-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--awp-a-line);
+  border-radius: var(--awp-a-radius);
+  background: var(--awp-a-surface);
+}
+
+.vehili-cta h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.vehili-cta p {
+  margin: 0;
+  color: var(--awp-a-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+  max-width: 620px;
+}
+
+.vehili-cta .vehili-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--awp-a-accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 6px 14px -8px var(--awp-a-accent);
+  white-space: nowrap;
+}
+
+.vehili-cta .vehili-btn:hover,
+.vehili-cta .vehili-btn:focus {
+  color: #fff;
+  filter: brightness(1.08);
+}
+
+@media screen and (max-width: 782px) {
+  .vehili-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Fiche véhicule : métabox native */
+#vehili-listing .inside {
+  margin: 0;
+  padding: 0;
+}
+
+.vehili-editor {
+  --awp-e-line: #e2e8f0;
+  --awp-e-muted: #64748b;
+  --awp-e-accent: #003e70;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: #f6f7fb;
+  color: #0f172a;
+}
+
+.vehili-editor * {
+  box-sizing: border-box;
+}
+
+.vehili-editor-section {
+  border: 1px solid var(--awp-e-line);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.vehili-editor-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--awp-e-line);
+}
+
+.vehili-editor-head > .dashicons {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #eef4f8;
+  color: var(--awp-e-accent);
+  font-size: 18px;
+}
+
+.vehili-editor-head h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.vehili-editor-head p {
+  margin: 3px 0 0;
+  color: var(--awp-e-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.vehili-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+  padding: 16px 18px;
+}
+
+.vehili-editor-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.vehili-editor-field.is-wide {
+  grid-column: 1 / -1;
+}
+
+.vehili-editor-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.vehili-editor-field input[type="text"],
+.vehili-editor-field textarea {
+  width: 100%;
+  min-height: 36px;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 13px;
+  color: #0f172a;
+  box-shadow: none;
+}
+
+.vehili-editor-field input[type="text"]:focus,
+.vehili-editor-field textarea:focus {
+  border-color: var(--awp-e-accent);
+  box-shadow: 0 0 0 3px rgba(0, 62, 112, 0.14);
+  outline: none;
+}
+
+.vehili-editor-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Photos */
+.vehili-photos-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px 18px 0;
+  min-height: 20px;
+}
+
+.vehili-photo {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--awp-e-line);
+  background: #eef2f7;
+}
+
+.vehili-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vehili-photo-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.vehili-photo-remove:hover,
+.vehili-photo-remove:focus {
+  background: #be123c;
+  color: #fff;
+}
+
+.vehili-editor-photos > p {
+  margin: 0;
+  padding: 12px 18px 16px;
+}
+
+.vehili-photos-add {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px !important;
+  border: 1px dashed #94a3b8 !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  color: var(--awp-e-accent) !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vehili-photos-add:hover {
+  border-color: var(--awp-e-accent) !important;
+  background: #f0f9ff !important;
+}
+
+.vehili-photos-add .dashicons {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+}
+
+@media screen and (max-width: 1200px) {
+  .vehili-editor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 782px) {
+  .vehili-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.vehili-editor-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  grid-column: 1 / -1;
+  padding-top: 2px;
+}
+
+.vehili-editor-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.vehili-editor-checks input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--awp-e-accent);
+}

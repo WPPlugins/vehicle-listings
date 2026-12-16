@@ -1,0 +1,2310 @@
+/**
+ * AutoWP — feuille de style publique.
+ *
+ * Design system « fiche technique » :
+ * - la couleur primaire (--couleur-principale) est réservée au prix, aux actions et au focus ;
+ * - la couleur secondaire (--couleur-secondaire) ne sert qu'à teinter des fonds clairs ;
+ * - tout le reste repose sur des neutres, pour rester lisible quel que soit le thème client.
+ */
+
+
+$display: Georgia, 'Times New Roman', serif;
+$body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+$primary: var(--awp-primary);
+$ink: var(--awp-ink);
+$text: var(--awp-text);
+$muted: var(--awp-muted);
+$line: var(--awp-line);
+$line-soft: var(--awp-line-soft);
+$surface: var(--awp-surface);
+$chip: var(--awp-chip);
+
+.iwp__property {
+  --awp-primary: var(--couleur-principale, #003e70);
+  --awp-secondary: var(--couleur-secondaire, #c7d3dd);
+  --awp-ink: #171b21;
+  --awp-text: #4b525b;
+  --awp-muted: #858d97;
+  --awp-line: #e3e6ea;
+  --awp-line-soft: #edeff2;
+  --awp-surface: #ffffff;
+  --awp-chip: #f4f5f7;
+  --awp-ring: rgba(23, 27, 33, 0.1);
+  --awp-radius: 14px;
+  --awp-radius-sm: 10px;
+  --awp-shadow: 0 1px 2px rgba(23, 27, 33, 0.05);
+  --awp-shadow-hover: 0 14px 30px -10px rgba(23, 27, 33, 0.18);
+
+  padding: 40px 20px;
+  /* Arrivée sur l'ancre de résultats : on garde de l'air sous un menu collant.
+     Le thème peut ajuster la valeur via --awp-ancre-offset. */
+  scroll-margin-top: var(--awp-ancre-offset, 24px);
+  font-family: $body;
+  font-size: 15px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.6;
+  text-transform: none;
+  letter-spacing: 0;
+  color: $text;
+  max-width: 1200px;
+  width: 100%;
+  margin: auto;
+  box-sizing: border-box;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  /* Libellés réservés aux lecteurs d'écran (champs de formulaire à placeholder) */
+  .iwp__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+@supports (color: color-mix(in srgb, red 50%, white)) {
+  .iwp__property {
+    --awp-chip: color-mix(in srgb, var(--awp-secondary) 16%, #fff);
+    --awp-ring: color-mix(in srgb, var(--awp-primary) 18%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iwp__property *,
+  .iwp__property *::before,
+  .iwp__property *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ----------------------------------------------------------------
+ * En-tête de fiche véhicule
+ * ---------------------------------------------------------------- */
+
+.iwp__header {
+  &-breadcrumb {
+    margin-bottom: 24px;
+
+    ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+
+      li {
+        list-style-type: none;
+
+        &::marker {
+          display: none;
+        }
+
+        a,
+        span {
+          font-family: $body;
+          font-size: 12px;
+          font-weight: 500;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: $muted;
+          text-decoration: none;
+        }
+
+        a:hover {
+          color: $primary;
+        }
+
+        &:after {
+          content: '/';
+          margin: 0 10px;
+          color: $line;
+        }
+
+        &:last-child::after {
+          content: none;
+        }
+      }
+    }
+  }
+
+  &-meta {
+    margin-bottom: 12px;
+
+    ul {
+      list-style-type: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      li {
+        font-family: $body;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: $primary;
+        background: $chip;
+        border: 1px solid $line-soft;
+        border-radius: 999px;
+        padding: 5px 12px;
+      }
+    }
+  }
+
+  &-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    &__address {
+      @media screen and (max-width: 768px) {
+        width: 100%;
+      }
+
+      h1 {
+        font-family: $display;
+        font-size: clamp(30px, 4.5vw, 46px);
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.035em;
+        color: $ink;
+        margin: 0 0 14px;
+      }
+    }
+
+    &__caracteristiques {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      div {
+        font-family: $body;
+        font-size: 13px;
+        font-weight: 500;
+        color: $text;
+        background: $chip;
+        border: 1px solid $line-soft;
+        border-radius: 999px;
+        padding: 5px 14px;
+        margin-right: 0;
+      }
+    }
+
+    &__price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-start;
+      min-width: 25%;
+
+      span {
+        font-family: $display;
+        font-size: clamp(28px, 3.6vw, 38px);
+        font-weight: 400;
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        color: $primary;
+        white-space: nowrap;
+      }
+
+      @media screen and (max-width: 768px) {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+    }
+  }
+
+  /* Accroche commerciale du flux : bandeau sobre entre le titre et la galerie,
+     souligné d'un filet à la couleur principale */
+  &-accroche {
+    font-family: $body;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: $ink;
+    background: $chip;
+    border: 1px solid $line-soft;
+    border-left: 3px solid $primary;
+    border-radius: var(--awp-radius-sm);
+    padding: 14px 18px;
+    margin: -8px 0 24px;
+
+    @media screen and (max-width: 768px) {
+      font-size: 14px;
+      padding: 12px 14px;
+      margin: 0 0 20px;
+    }
+  }
+
+  /* --- Galerie : slider --- */
+  &-swiper {
+    margin-bottom: 28px;
+    max-height: 600px;
+    width: 100%;
+    height: 600px;
+    border-radius: var(--awp-radius);
+    overflow: hidden;
+    position: relative;
+
+    .iwp__gallery-count {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(23, 27, 33, 0.72);
+      color: #fff;
+      font-family: $body;
+      font-size: 12.5px;
+      font-weight: 500;
+      border-radius: 999px;
+      padding: 6px 12px;
+      pointer-events: none;
+
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    @media screen and (max-width: 1024px) {
+      height: 500px;
+      max-height: 500px;
+    }
+    @media screen and (max-width: 768px) {
+      height: 350px;
+      max-height: 350px;
+    }
+
+    .swiper {
+      width: 100%;
+      height: 600px;
+      border-radius: var(--awp-radius);
+
+      @media screen and (max-width: 1024px) {
+        height: 500px;
+      }
+      @media screen and (max-width: 768px) {
+        height: 350px;
+      }
+
+      div {
+        img {
+          object-fit: cover;
+          object-position: center;
+          height: 600px;
+          text-align: center;
+          margin: auto;
+          width: 100%;
+
+          @media screen and (max-width: 1024px) {
+            height: 500px;
+          }
+          @media screen and (max-width: 768px) {
+            height: 350px;
+          }
+        }
+      }
+    }
+
+    /* Flèches : chevron SVG maison, et dimensions forcées car des thèmes
+       (Luxedrive/Qode, Qi Addons…) posent width/height/margin/left/right en
+       !important sur .swiper-button-* et masquent le glyphe ::after de Swiper. */
+    .swiper-button-next,
+    .swiper-button-prev {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 44px !important;
+      height: 44px !important;
+      margin: 0 !important;
+      top: 50% !important;
+      bottom: auto !important;
+      transform: translateY(-50%) !important;
+      border-radius: 50%;
+      background: $surface;
+      background-image: none;
+      color: $ink;
+      box-shadow: 0 4px 14px rgba(23, 27, 33, 0.18);
+      transition: background 0.2s ease, color 0.2s ease;
+
+      svg {
+        display: block;
+        width: 18px !important;
+        height: 18px !important;
+        max-width: none;
+        stroke: currentColor;
+        fill: none;
+      }
+
+      /* Glyphe Swiper conservé pour les surcharges de thème sans SVG… */
+      &:after {
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      /* …et masqué dès que notre chevron est présent. */
+      &:has(svg):after {
+        display: none !important;
+      }
+
+      &:hover {
+        background: $primary;
+        color: #fff;
+      }
+
+      @media screen and (max-width: 768px) {
+        width: 38px !important;
+        height: 38px !important;
+
+        &:after {
+          font-size: 13px;
+        }
+
+        svg {
+          width: 16px !important;
+          height: 16px !important;
+        }
+      }
+    }
+
+    .swiper-button-prev {
+      left: 14px !important;
+      right: auto !important;
+    }
+
+    .swiper-button-next {
+      right: 14px !important;
+      left: auto !important;
+    }
+
+    .swiper-pagination-bullet {
+      background: #fff;
+      opacity: 0.55;
+    }
+
+    .swiper-pagination-bullet-active {
+      background: #fff;
+      opacity: 1;
+    }
+
+    &.swiper-contain {
+      .swiper {
+        div {
+          img {
+            object-fit: contain;
+          }
+        }
+      }
+    }
+  }
+
+  /* --- Galerie : grille --- */
+  &-gallery {
+    grid-gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr 0.5fr 0.5fr;
+    position: relative;
+    width: 100%;
+    margin-bottom: 28px;
+    border-radius: var(--awp-radius);
+    overflow: hidden;
+
+    div.figure-item {
+      position: relative;
+      display: none;
+
+      img {
+        height: 100%;
+        left: 0;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        width: 100%;
+        transition: transform 0.4s ease;
+      }
+
+      &:hover img {
+        transform: scale(1.03);
+      }
+
+      &:first-child {
+        grid-row: span 2;
+      }
+
+      &:nth-child(1),
+      &:nth-child(2),
+      &:nth-child(3),
+      &:nth-child(4),
+      &:nth-child(5) {
+        display: block;
+        height: 100%;
+        overflow: hidden;
+        padding-bottom: 100%;
+        position: relative;
+        width: 100%;
+      }
+
+      &:nth-child(5) {
+        .hover_grid {
+          height: 100%;
+          position: absolute;
+          width: 100%;
+          background: rgba(23, 27, 33, 0.5);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-family: $display;
+          font-weight: 400;
+          font-size: 36px;
+          color: #fff;
+
+          &:focus {
+            color: #fff;
+          }
+          @media screen and (max-width: 768px) {
+            font-size: 24px;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ----------------------------------------------------------------
+ * Mise en page fiche véhicule
+ * ---------------------------------------------------------------- */
+
+.iwp__content {
+  .iwp__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0;
+
+    @media screen and (max-width: 1024px) {
+      gap: 0;
+      flex-direction: column;
+    }
+
+    &:before {
+      content: none;
+    }
+
+    .iwp__main {
+      width: calc(100% / 3 * 2 - 12px);
+
+      /* Galerie en tête de colonne : ratio plutôt que hauteur fixe, la sidebar
+         démarre ainsi à hauteur du slider. */
+      .iwp__header-swiper {
+        aspect-ratio: 16 / 10;
+        height: auto;
+        max-height: none;
+        margin-bottom: 24px;
+
+        @media screen and (max-width: 640px) {
+          aspect-ratio: 4 / 3;
+        }
+
+        .swiper {
+          height: 100%;
+
+          div img {
+            height: 100%;
+          }
+        }
+      }
+
+      .iwp__header-gallery {
+        margin-bottom: 24px;
+      }
+
+      /* Sans sidebar : la galerie reprend la hauteur pleine largeur */
+      &.iwp__full {
+        width: 100%;
+
+        .iwp__header-swiper {
+          aspect-ratio: auto;
+          height: 600px;
+          max-height: 600px;
+
+          @media screen and (max-width: 1024px) {
+            height: 500px;
+          }
+          @media screen and (max-width: 768px) {
+            height: 350px;
+          }
+        }
+      }
+
+      @media screen and (max-width: 1024px) {
+        width: 100%;
+      }
+    }
+
+    .iwp__sidebar {
+      width: calc(100% / 3 - 12px);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      /* hauteur naturelle : les cartes ne bougent pas quand un accordéon s'ouvre */
+      align-self: flex-start;
+
+      @media screen and (max-width: 1024px) {
+        width: 100%;
+      }
+
+      &-price {
+        background: $surface;
+        border: 1px solid $line;
+        border-radius: var(--awp-radius);
+        box-shadow: var(--awp-shadow);
+        margin-bottom: 0;
+        padding: 24px;
+
+        &__label {
+          display: block;
+          font-family: $body;
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: $muted;
+          margin-bottom: 4px;
+        }
+
+        &__amount {
+          font-family: $display;
+          font-size: clamp(32px, 3vw, 38px);
+          font-weight: 400;
+          letter-spacing: -0.035em;
+          line-height: 1.1;
+          color: $primary;
+        }
+
+        &__details {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          margin: 12px 0 0;
+          padding: 0;
+          border-top: none;
+
+          li {
+            font-family: $body;
+            font-size: 12.5px;
+            line-height: 1.45;
+            color: $muted;
+            padding: 0;
+            list-style-type: none;
+          }
+        }
+      }
+
+      /* Filet entre le prix et les coordonnées de l'agence */
+      .iwp__price-separator {
+        height: 1px;
+        background: $line;
+        margin: 24px 0;
+      }
+
+      /* Coordonnées de l'agence, au pied de la carte prix */
+      &-agence {
+        &__header {
+          display: flex;
+          align-items: flex-start;
+          gap: 16px;
+        }
+
+        &__image {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          width: 72px;
+          height: 72px;
+          padding: 6px;
+          border: 1px solid $line;
+          border-radius: var(--awp-radius-sm);
+          background: $surface;
+          overflow: hidden;
+
+          img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+          }
+        }
+
+        &__content {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          flex: 1;
+          min-width: 0;
+
+          h3 {
+            font-family: $display;
+            font-size: 19px;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: none;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: $ink;
+            margin: 0;
+            padding: 0;
+          }
+        }
+      }
+
+      .iwp__contact-line {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+
+        .iwp__contact-icon {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          width: 30px;
+          height: 30px;
+          border-radius: 9px;
+          background: var(--awp-chip);
+
+          svg {
+            width: 15px;
+            height: 15px;
+            fill: none;
+            stroke: $primary;
+          }
+        }
+
+        .iwp__contact-text,
+        a {
+          display: block;
+          padding-top: 4px;
+          font-family: $body;
+          font-size: 13.5px;
+          line-height: 1.45;
+          color: $text;
+          text-decoration: none;
+          word-break: break-word;
+        }
+
+        a {
+          color: $ink;
+          font-weight: 500;
+          transition: color 0.2s ease;
+
+          &:hover {
+            color: $primary;
+          }
+        }
+      }
+
+      &-agent {
+        background: $surface;
+        border: 1px solid $line;
+        border-radius: var(--awp-radius);
+        box-shadow: var(--awp-shadow);
+        margin-bottom: 0;
+        padding: 24px;
+        /* taille fixe : ouvrir un accordéon du contenu ne doit pas l'étirer */
+        display: flex;
+        flex-direction: column;
+        flex: 0 0 auto;
+
+        &__heading {
+          font-family: $display;
+          font-size: 22px;
+          font-weight: 400;
+          font-style: normal;
+          text-transform: none;
+          letter-spacing: -0.02em;
+          line-height: 1.25;
+          color: $ink;
+          text-align: left;
+          margin: 0 0 14px;
+        }
+
+        /* Destinataire du message */
+        .iwp__contact-card__to {
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+          margin: 0 0 12px;
+          font-family: $body;
+          font-size: 13px;
+          line-height: 1.45;
+          color: $muted;
+
+          strong {
+            color: $ink;
+            font-weight: 600;
+          }
+
+          .iwp__contact-card__to-icon {
+            display: inline-flex;
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            margin-top: 1px;
+            color: $primary;
+
+            svg {
+              width: 18px;
+              height: 18px;
+              fill: none;
+              stroke: currentColor;
+            }
+          }
+        }
+
+        /* Rappel du véhicule concerné */
+        .iwp__contact-card__ref {
+          margin: 0 0 16px;
+          padding: 10px 14px;
+          border-radius: var(--awp-radius-sm);
+          background: var(--awp-chip);
+          font-family: $body;
+          font-size: 12.5px;
+          line-height: 1.4;
+          color: $text;
+
+          strong {
+            color: $ink;
+            font-weight: 600;
+          }
+        }
+
+        .iwp__contact-form {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+
+          .iwp__contact-field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+
+            @media screen and (max-width: 480px) {
+              grid-template-columns: 1fr;
+            }
+          }
+
+          .iwp__contact-field {
+            display: flex;
+            flex-direction: column;
+
+            input,
+            textarea {
+              width: 100%;
+              margin: 0;
+              padding: 12px 14px;
+              font-family: $body;
+              font-size: 14px;
+              line-height: 1.5;
+              color: $ink;
+              background: $surface;
+              border: 1px solid $line;
+              border-radius: var(--awp-radius-sm);
+              transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+              &::placeholder {
+                color: $muted;
+              }
+
+              &:focus {
+                border-color: $primary;
+                box-shadow: 0 0 0 3px var(--awp-ring);
+                outline: none;
+              }
+            }
+
+            input {
+              height: 46px;
+            }
+
+            textarea {
+              height: auto;
+              min-height: 150px;
+              resize: vertical;
+            }
+          }
+        }
+
+        .iwp__contact-submit {
+          width: 100%;
+          margin-top: 4px;
+          padding: 14px 18px;
+          border: none;
+          border-radius: var(--awp-radius-sm);
+          background: $primary;
+          color: #fff;
+          font-family: $body;
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          cursor: pointer;
+          transition: filter 0.2s ease;
+
+          &:hover {
+            filter: brightness(0.92);
+          }
+        }
+
+        .iwp__form-message {
+          font-family: $body;
+          font-size: 13.5px;
+          line-height: 1.5;
+          border-radius: var(--awp-radius-sm);
+          padding: 10px 14px;
+          margin: 0 0 16px;
+
+          &--ok {
+            background: #eef7f0;
+            border: 1px solid #bfdec7;
+            color: #1e6b34;
+          }
+
+          &--error {
+            background: #fdf0ef;
+            border: 1px solid #f0c4c0;
+            color: #a4302a;
+          }
+        }
+
+        .iwp__hp {
+          position: absolute;
+          left: -9999px;
+          height: 0;
+          overflow: hidden;
+          margin: 0;
+        }
+
+        hr {
+          border: none;
+          border-top: 1px solid $line-soft;
+          margin: 20px 0;
+        }
+
+        &__image {
+          margin-bottom: 16px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+
+          img {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 120px;
+            object-fit: contain;
+            object-position: center;
+          }
+        }
+
+        &__content {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          margin-bottom: 8px;
+          text-align: center;
+
+          h3 {
+            font-family: $display;
+            font-size: 21px;
+            color: $ink;
+            font-weight: 400;
+            font-style: normal;
+            text-transform: none;
+            letter-spacing: -0.02em;
+            margin: 0 0 6px;
+          }
+
+          p {
+            font-size: 14px;
+            color: $text;
+            margin: 0 0 14px;
+          }
+
+          a {
+            color: $text;
+            text-decoration: none;
+            outline: none;
+
+            &:hover {
+              color: $primary;
+            }
+          }
+
+          a.agent-tel {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: $primary;
+            color: #fff;
+            font-family: $body;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--awp-radius-sm);
+            padding: 11px 20px;
+            margin-top: 10px;
+            transition: filter 0.2s ease, transform 0.2s ease;
+
+            &:hover {
+              color: #fff;
+              filter: brightness(0.92);
+            }
+          }
+
+          a.agent-email {
+            font-size: 13px;
+            color: $muted;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            margin-top: 8px;
+
+            &:hover {
+              color: $primary;
+            }
+          }
+        }
+
+        &__form {
+          display: flex;
+          flex-direction: column;
+
+          form {
+            display: flex;
+            flex-direction: column;
+
+            p {
+              width: 100%;
+              max-width: 400px;
+              margin: auto;
+            }
+
+            input,
+            textarea {
+              width: 100%;
+              font-family: $body;
+              font-size: 14px;
+              color: $ink;
+              background: $surface;
+              height: 44px;
+              padding: 10px 14px;
+              margin: 5px 0;
+              border: 1px solid $line;
+              border-radius: var(--awp-radius-sm);
+              transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+              &::placeholder {
+                color: $muted;
+              }
+
+              &:focus {
+                border-color: $primary;
+                box-shadow: 0 0 0 3px var(--awp-ring);
+                outline: none;
+              }
+            }
+
+            textarea {
+              height: 140px;
+              font-size: 14px;
+            }
+
+            input[type='submit'] {
+              width: 100%;
+              margin-top: 16px;
+              background-color: $primary;
+              color: white;
+              font-weight: 600;
+              height: 44px;
+              border: none;
+              cursor: pointer;
+              transition: filter 0.2s ease;
+
+              &:hover {
+                filter: brightness(0.92);
+              }
+            }
+          }
+        }
+      }
+
+      &-others {
+        background: $surface;
+        border: 1px solid $line;
+        border-radius: var(--awp-radius);
+        box-shadow: var(--awp-shadow);
+        margin-bottom: 0;
+        padding: 24px 20px;
+
+        h4 {
+          font-family: $display;
+          font-size: 19px;
+          color: $ink;
+          font-weight: 400;
+          font-style: normal;
+          text-transform: none;
+          letter-spacing: -0.02em;
+          text-align: center;
+          margin-top: 0;
+          margin-bottom: 20px;
+        }
+
+        .iwp__items {
+          display: flex;
+          flex-direction: column;
+          grid-gap: 0;
+
+          @media screen and (max-width: 1024px) {
+            flex-wrap: wrap;
+            flex-direction: initial;
+            gap: 24px;
+          }
+
+          .iwp__item {
+            width: 100%;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+
+            @media screen and (max-width: 1024px) {
+              width: calc(100% / 2 - 12px);
+              margin-bottom: 0;
+            }
+            @media screen and (max-width: 768px) {
+              width: 100%;
+              max-width: 400px;
+              margin: auto;
+            }
+
+            &:last-child {
+              margin-bottom: 0;
+            }
+          }
+        }
+      }
+    }
+
+    &.iwp__row-full {
+      .iwp__main {
+        width: 100%;
+
+        .iwp__header-gallery {
+          max-height: 600px;
+
+          .slick-slide {
+            max-height: 600px;
+          }
+        }
+      }
+
+      .iwp__sidebar {
+        width: 100%;
+
+        .iwp__items {
+          flex-direction: initial;
+          flex-wrap: wrap;
+
+          @media screen and (max-width: 768px) {
+            gap: 15px;
+            max-width: 440px;
+            margin: auto;
+          }
+
+          .iwp__item {
+            width: calc(100% / 3 - 30px);
+            margin: 15px;
+            box-sizing: border-box;
+
+            @media screen and (max-width: 768px) {
+              margin: 0;
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ----------------------------------------------------------------
+ * Blocs de contenu (résumé, équipements, observations)
+ * ---------------------------------------------------------------- */
+
+.iwp__block {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: var(--awp-radius);
+  box-shadow: var(--awp-shadow);
+  margin-bottom: 24px;
+  overflow: hidden;
+
+  &.iwp__card {
+    .iwp__card-header {
+      padding: 18px 24px;
+      margin-bottom: 0;
+      border-bottom: 1px solid $line-soft;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      h2 {
+        font-family: $display;
+        font-size: 23px;
+        color: $ink;
+        font-style: normal;
+        text-transform: none;
+        letter-spacing: -0.02em;
+        margin: 0;
+        padding: 0;
+        font-weight: 400;
+      }
+
+      svg {
+        transform: rotate(-180deg);
+        fill: $muted;
+        transition: transform 0.25s ease;
+      }
+    }
+
+    .iwp__card-body {
+      padding: 24px;
+
+      ul {
+        margin: 0;
+        padding: 0;
+
+        li {
+          color: $text;
+          font-size: 14px;
+          list-style-type: none;
+        }
+      }
+
+      p {
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    &.iwp__close {
+      .iwp__card-header {
+        cursor: pointer;
+        border-bottom-color: transparent;
+        transition: background 0.2s ease;
+
+        &:hover {
+          background: var(--awp-chip);
+        }
+      }
+
+      .iwp__card-body {
+        height: 0;
+        overflow: hidden;
+        padding: 0 24px;
+      }
+
+      &.iwp__open {
+        .iwp__card-header {
+          border-bottom-color: $line-soft;
+
+          svg {
+            transform: rotate(0);
+          }
+        }
+
+        .iwp__card-body {
+          height: auto;
+          overflow: visible;
+          padding: 24px;
+        }
+      }
+    }
+  }
+
+  /* Listes d'équipements : une seule colonne, plus lisible sur les longues
+     listes, avec coche devant chaque ligne */
+  &-details {
+    .iwp__card-body {
+      /* Titres de section (« Équipement standard », « Équipement en option ») */
+      .iwp__equipements-titre {
+        font-family: $display;
+        font-size: 17px;
+        font-weight: 600;
+        color: $ink;
+        letter-spacing: -0.01em;
+        margin: 28px 0 4px;
+        padding: 0;
+
+        &:first-child {
+          margin-top: 0;
+        }
+      }
+
+      ul {
+        li {
+          position: relative;
+          padding: 9px 0 9px 26px;
+          border-bottom: 1px solid $line-soft;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          &::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 16px;
+            width: 10px;
+            height: 5px;
+            border-left: 2px solid $primary;
+            border-bottom: 2px solid $primary;
+            transform: rotate(-45deg);
+          }
+        }
+      }
+    }
+  }
+
+  /* Services du revendeur : logo du programme qualité, accroche, puis les
+     prestations en deux colonnes cochées */
+  &-services {
+    .iwp__services-logo {
+      margin-bottom: 20px;
+
+      img {
+        max-width: 170px;
+        height: auto;
+        display: block;
+      }
+    }
+
+    .iwp__services-nom {
+      font-family: $display;
+      font-size: 17px;
+      font-weight: 600;
+      color: $ink;
+      letter-spacing: -0.01em;
+      margin: 0 0 6px;
+      padding: 0;
+
+      a {
+        color: inherit;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .iwp__services-description {
+      color: $text;
+      font-size: 14px;
+      margin: 0 0 18px;
+    }
+
+    .iwp__services-list {
+      list-style-type: none;
+      columns: 2;
+      column-gap: 48px;
+      margin: 0;
+      padding: 0;
+
+      @media screen and (max-width: 640px) {
+        columns: 1;
+      }
+
+      li {
+        position: relative;
+        padding: 0 0 14px 26px;
+        break-inside: avoid;
+        color: $text;
+        font-size: 14px;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 4px;
+          top: 7px;
+          width: 10px;
+          height: 5px;
+          border-left: 2px solid $primary;
+          border-bottom: 2px solid $primary;
+          transform: rotate(-45deg);
+        }
+      }
+
+      .iwp__services-label {
+        font-weight: 600;
+        color: $ink;
+      }
+    }
+  }
+
+  /* Observations : texte libre pleine largeur, ni colonnes ni puces */
+  &-observations {
+    .iwp__card-body {
+      p {
+        color: $text;
+        font-size: 14px;
+        margin: 0 0 14px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  /* Résumé : sections à plat (sans cadre), tableau label / valeur sur deux colonnes */
+  &-overview {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    overflow: visible;
+    margin-bottom: 36px;
+
+    &.iwp__card {
+      .iwp__card-header {
+        padding: 0 0 6px;
+        border-bottom: none;
+      }
+
+      .iwp__card-body {
+        padding: 0;
+      }
+    }
+
+    .iwp__overview-list {
+      list-style-type: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 48px;
+      margin: 0;
+      padding: 0;
+
+      @media screen and (max-width: 640px) {
+        grid-template-columns: 1fr;
+      }
+
+      li {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        border-bottom: 1px solid $line-soft;
+      }
+
+      .iwp__overview-item {
+        display: flex;
+        height: 100%;
+        align-items: center;
+      }
+
+      .iwp__media-icon {
+        margin-right: 12px;
+        border-radius: var(--awp-radius-sm);
+        padding: 10px;
+        width: 40px;
+        height: 40px;
+        border: 1px solid $line-soft;
+        background: var(--awp-chip);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        svg {
+          width: 22px;
+          fill: $primary;
+        }
+      }
+
+      .iwp__media-body {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding: 12px 0;
+
+        span {
+          font-family: $body;
+          font-size: 14px;
+          font-weight: 400;
+          letter-spacing: 0;
+          text-transform: none;
+          line-height: 1.5;
+          color: $muted;
+          margin-bottom: 0;
+        }
+
+        strong {
+          font-family: $body;
+          font-weight: 600;
+          font-size: 14.5px;
+          color: $ink;
+          margin-left: 0;
+          text-align: right;
+        }
+      }
+    }
+  }
+}
+
+/* ----------------------------------------------------------------
+ * Cartes véhicule
+ * ---------------------------------------------------------------- */
+
+.iwp__items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 24px;
+  width: 100%;
+
+  @media screen and (max-width: 1200px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media screen and (max-width: 600px) {
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 16px;
+  }
+
+  .iwp__item {
+    width: 100%;
+    overflow: hidden;
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: var(--awp-radius);
+    box-shadow: var(--awp-shadow);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--awp-shadow-hover);
+
+      .iwp__item-header img {
+        transform: scale(1.045);
+      }
+    }
+
+    a {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .iwp__item-header {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+      background: var(--awp-chip);
+
+      img {
+        height: 300px;
+        width: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.4s ease;
+      }
+    }
+
+    .iwp__item-content {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+
+      .iwp__item-text {
+        padding: 16px 18px 14px;
+        flex-grow: 1;
+
+        h3 {
+          margin: 0 0 2px;
+          font-family: $display;
+          font-weight: 400;
+          font-size: 19px;
+          line-height: 1.3;
+          letter-spacing: -0.02em;
+          color: $ink;
+        }
+
+        p.version {
+          margin: 0 0 12px;
+          font-family: $body;
+          font-weight: 400;
+          font-size: 13px;
+          color: $muted;
+          line-height: 1.45;
+          display: -webkit-box;
+          -webkit-line-clamp: 1;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+
+        p.price {
+          margin: 0;
+          font-family: $display;
+          font-weight: 400;
+          font-size: 22px;
+          letter-spacing: -0.02em;
+          color: $primary;
+          line-height: 1.2;
+
+          span {
+            font-size: 17px;
+          }
+        }
+
+        p.garantie {
+          margin: 4px 0 0;
+          font-family: $body;
+          font-weight: 400;
+          font-size: 12px;
+          color: $muted;
+        }
+      }
+
+      /* Barre de specs façon combiné d'instruments */
+      .iwp__item-overview {
+        background-color: transparent;
+        border-top: 1px solid $line-soft;
+        height: auto;
+        min-height: 42px;
+        display: flex;
+        justify-content: space-around;
+        align-items: stretch;
+        padding: 0;
+
+        div {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          flex: 1 1 0;
+          min-width: 0;
+          padding: 10px 6px;
+          color: $muted;
+
+          & + div {
+            border-left: 1px solid $line-soft;
+          }
+
+          svg {
+            flex-shrink: 0;
+            width: 15px;
+            height: 15px;
+          }
+
+          span {
+            font-family: $body;
+            font-weight: 500;
+            font-size: 12.5px;
+            color: $text;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+          }
+        }
+      }
+    }
+  }
+
+  /* Variante carrousel */
+  &.iwp__items-carousel {
+    display: block;
+    position: relative;
+
+    .swiper_carousel {
+      overflow: hidden;
+      padding: 10px 4px;
+      margin: -10px -4px;
+
+      .swiper-slide {
+        height: auto;
+
+        .iwp__item {
+          height: 100%;
+        }
+      }
+    }
+
+    /* Mêmes protections que la galerie de fiche : chevron SVG + tailles forcées. */
+    .swiper-button-prev,
+    .swiper-button-next {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      width: 44px !important;
+      height: 44px !important;
+      margin: 0 !important;
+      top: 50% !important;
+      bottom: auto !important;
+      transform: translateY(-50%) !important;
+      border-radius: 50%;
+      background: $surface;
+      background-image: none;
+      border: 1px solid $line;
+      box-shadow: 0 4px 14px rgba(23, 27, 33, 0.12);
+      color: $ink;
+      transition: background 0.2s ease, color 0.2s ease;
+
+      svg {
+        display: block;
+        width: 17px !important;
+        height: 17px !important;
+        max-width: none;
+        stroke: currentColor;
+        fill: none;
+      }
+
+      &:after {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      &:has(svg):after {
+        display: none !important;
+      }
+
+      &:hover {
+        background: $primary;
+        border-color: $primary;
+        color: #fff;
+      }
+    }
+
+    .swiper-button-prev {
+      left: -14px !important;
+      right: auto !important;
+
+      @media screen and (max-width: 768px) {
+        left: 6px !important;
+      }
+    }
+
+    .swiper-button-next {
+      right: -14px !important;
+      left: auto !important;
+
+      @media screen and (max-width: 768px) {
+        right: 6px !important;
+      }
+    }
+  }
+}
+
+/* ----------------------------------------------------------------
+ * Annonces similaires (pleine largeur, bas de fiche)
+ * ---------------------------------------------------------------- */
+
+.iwp__similars {
+  margin-top: 56px;
+  padding-top: 48px;
+  border-top: 1px solid var(--awp-line);
+
+  .iwp__similars-head {
+    text-align: center;
+    margin-bottom: 32px;
+
+    .iwp__similars-eyebrow {
+      font-family: $body;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: $primary;
+      margin: 0 0 8px;
+    }
+
+    h2 {
+      font-family: $display;
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      color: $ink;
+      margin: 0;
+    }
+  }
+}
+
+/* ----------------------------------------------------------------
+ * Listing : en-tête de résultats, pagination
+ * ---------------------------------------------------------------- */
+
+.iwp__property-listing {
+  &__header {
+    margin-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+
+    @media screen and (max-width: 768px) {
+      margin-top: 0;
+    }
+    @media screen and (max-width: 500px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .boxselect {
+      min-width: 160px;
+      position: relative;
+    }
+
+    select,
+    .ms-choice {
+      width: 100%;
+      height: 42px;
+      font-family: $body;
+      font-size: 14px;
+      outline: none;
+      color: $ink;
+      background-color: $surface;
+      border: 1px solid $line;
+      border-radius: var(--awp-radius-sm);
+      padding: 0 36px 0 14px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23858d97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m1.5 1.75 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px var(--awp-ring);
+      }
+    }
+
+    .arrowselect {
+      display: none;
+    }
+
+    .header-left {
+      p {
+        font-family: $body;
+        font-size: 14px;
+        color: $muted;
+        margin: 0;
+
+        strong {
+          font-family: $display;
+          font-size: 19px;
+          font-weight: 400;
+          color: $primary;
+          margin-right: 2px;
+        }
+      }
+    }
+
+    .header-right {
+      @media screen and (max-width: 500px) {
+        margin-top: 0;
+        width: 100%;
+      }
+    }
+  }
+
+  &__results {
+    .iwp_noresults {
+      background: $surface;
+      border: 1px dashed $line;
+      border-radius: var(--awp-radius);
+      padding: 48px 24px;
+      text-align: center;
+      color: $muted;
+    }
+
+    .iwp__property-pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 48px;
+
+      a,
+      span,
+      .next,
+      .prev {
+        border-radius: var(--awp-radius-sm);
+        width: 40px;
+        height: 40px;
+        background: $surface;
+        border: 1px solid $line;
+        box-shadow: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: $body;
+        font-size: 14px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: $text;
+        transition: all 0.2s ease;
+        margin-left: 0;
+        text-decoration: none;
+        outline: none;
+      }
+
+      span.current,
+      a:hover,
+      .prev:hover,
+      .next:hover {
+        background: $primary;
+        border-color: $primary;
+        color: #fff;
+      }
+
+      span.dots {
+        border: none;
+        background: transparent;
+        color: $muted;
+
+        &:hover {
+          background: transparent;
+          color: $muted;
+        }
+      }
+    }
+  }
+}
+
+/* ----------------------------------------------------------------
+ * Formulaire de recherche (shortcode)
+ * ---------------------------------------------------------------- */
+
+.iwp__searchform {
+  form {
+    width: 100%;
+  }
+
+  &-top {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: flex-end;
+    margin: 0;
+    padding: 24px 12px;
+    background-color: $surface;
+    border: 1px solid $line;
+    border-radius: var(--awp-radius);
+    box-shadow: var(--awp-shadow);
+  }
+
+  &-field {
+    width: 25%;
+    padding-left: 12px;
+    padding-right: 12px;
+    flex-grow: 1;
+    flex: 0 0 auto;
+    flex-grow: 0;
+    flex-basis: auto;
+    flex-flow: row wrap;
+    box-sizing: border-box;
+
+    @media screen and (max-width: 768px) {
+      width: 100%;
+      padding: 0;
+    }
+
+    & > label {
+      display: block;
+      font-family: $body;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: $muted;
+      margin-bottom: 6px;
+    }
+
+    &.iwp__searchform-field-50 {
+      width: calc(75% / 2);
+
+      @media screen and (max-width: 768px) {
+        width: 100%;
+      }
+    }
+
+    .ms-parent {
+      width: 100% !important;
+      height: 46px;
+      margin-bottom: 15px;
+
+      .ms-choice {
+        padding: 0 40px 0 14px;
+        line-height: 44px;
+        height: 46px;
+        font-family: $body;
+        color: $ink;
+        cursor: pointer;
+        font-size: 14px;
+        background-color: $surface;
+        border: 1px solid $line;
+        border-radius: var(--awp-radius-sm);
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:focus {
+          border-color: $primary;
+          box-shadow: 0 0 0 3px var(--awp-ring);
+        }
+      }
+    }
+
+    .iwp__searchform-btn {
+      width: 100%;
+      border-radius: var(--awp-radius-sm);
+      outline: none;
+      background-color: $primary;
+      color: white;
+      font-family: $body;
+      font-size: 14px;
+      font-weight: 600;
+      height: 46px;
+      cursor: pointer;
+      padding: 0;
+      margin-bottom: 15px;
+      border: 0;
+      transition: filter 0.2s ease;
+
+      &:hover {
+        filter: brightness(0.92);
+      }
+    }
+
+    label {
+      font-weight: 600;
+    }
+  }
+
+  &.iwp__searchform-tab {
+    .iwp__searchform-top {
+      border-radius: 0 var(--awp-radius) var(--awp-radius) var(--awp-radius);
+    }
+  }
+
+  .iwp__searchform-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+    margin: 0;
+
+    li.nav-item {
+      border-radius: var(--awp-radius-sm) var(--awp-radius-sm) 0 0;
+      padding: 12px 22px;
+      background-color: var(--awp-chip);
+      border: 1px solid $line;
+      border-bottom: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+
+      span {
+        font-family: $body;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        color: $text;
+        text-transform: uppercase;
+        text-decoration: none;
+        outline: none;
+      }
+
+      &.active {
+        background-color: $surface;
+
+        span {
+          color: $ink;
+        }
+      }
+    }
+  }
+}
+
+/* ----------------------------------------------------------------
+ * Barre de recherche (archive)
+ * ---------------------------------------------------------------- */
+
+.iwp__searchbar {
+  &-aside {
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: var(--awp-radius);
+    box-shadow: var(--awp-shadow);
+    padding: 20px;
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) auto;
+      gap: 12px;
+      align-items: center;
+
+      /* Certains thèmes (Qode/qodef, Elementor…) enveloppent les champs du
+       * formulaire dans un <div> supplémentaire (ex. .qodef-form-wrapper).
+       * Ce div devient alors une cellule de grille — vide s'il n'entoure que
+       * l'input caché — et décale toute la barre d'une colonne. On neutralise
+       * tout enfant direct qui n'est pas un de nos blocs. */
+      > *:not(.iwp__searchbar-aside__group):not(.iwp__searchbar-check):not(input):not(select):not(button) {
+        display: contents;
+      }
+
+      @media screen and (max-width: 1024px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      @media screen and (max-width: 640px) {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    &__group {
+      width: 100%;
+      margin: 0;
+      min-width: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+
+      @media screen and (max-width: 768px) {
+        margin-bottom: 0;
+      }
+
+      /* wrappers internes (les nôtres + ceux injectés par le thème) */
+      > div {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        align-items: center;
+      }
+
+      select,
+      .ms-choice,
+      input[type='text'] {
+        width: 100%;
+        height: 46px;
+        min-height: 46px;
+        overflow: hidden;
+        font-family: $body;
+        /* le thème ajoute une marge basse sur les champs texte : la cellule de
+         * grille devient plus haute que les autres et le champ remonte */
+        margin: 0;
+        padding: 0 14px;
+        display: block;
+        vertical-align: middle;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        border-radius: var(--awp-radius-sm);
+        border: 1px solid $line;
+        box-shadow: none;
+        background-color: $surface;
+        color: $ink;
+        font-size: 14px;
+        line-height: 44px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &::placeholder {
+          color: $muted;
+        }
+
+        &:focus {
+          border-color: $primary;
+          box-shadow: 0 0 0 3px var(--awp-ring);
+          outline: none;
+        }
+
+        option {
+          color: $ink;
+          background-color: white;
+        }
+
+        & > span {
+          position: relative;
+        }
+      }
+
+      select,
+      .ms-choice {
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+        padding-right: 36px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23858d97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m1.5 1.75 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+      }
+
+      &.aside-group-btn {
+        width: auto;
+        height: auto;
+        display: flex;
+        align-items: center;
+
+        @media screen and (max-width: 640px) {
+          width: 100%;
+        }
+
+        button {
+          width: 100%;
+          min-width: 46px;
+          height: 46px;
+          min-height: 46px;
+          margin: 0;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          outline: none;
+          background-color: $primary;
+          color: white;
+          font-family: $body;
+          font-size: 14px;
+          font-weight: 600;
+          /* le thème applique parfois un text-transform + letter-spacing qui
+           * fait déborder le libellé hors du bouton */
+          text-transform: none;
+          letter-spacing: 0;
+          line-height: 1;
+          border-radius: var(--awp-radius-sm);
+          border: 0;
+          padding: 0 18px;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: filter 0.2s ease;
+
+          &:hover {
+            filter: brightness(0.92);
+          }
+
+          svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+          }
+        }
+      }
+    }
+
+    .iwp__searchbar-check {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      input[type='checkbox'] {
+        width: 17px;
+        height: 17px;
+        min-width: 17px;
+        min-height: 17px;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0;
+        appearance: auto;
+        -webkit-appearance: checkbox;
+        accent-color: var(--awp-primary);
+        background: none;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        cursor: pointer;
+      }
+
+      label {
+        font-family: $body;
+        font-size: 14px;
+        line-height: 1.3;
+        color: $text;
+        text-transform: none;
+        letter-spacing: 0;
+        cursor: pointer;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  }
+}
+
+/* Lightbox locale (remplace PhotoSwipe charge depuis un CDN). */
+.vehili-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, .9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+.vehili-lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+}
+body.vehili-lightbox-open { overflow: hidden; }
